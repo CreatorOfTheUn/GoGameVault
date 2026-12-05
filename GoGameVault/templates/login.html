@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | GameVault</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>GameVault</h1>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/register">Регистрация</a>
+    </nav>
+</header>
+
+<main>
+    <section class="game-details">
+        <h2>Вход в аккаунт</h2>
+
+        <form action="/login" method="POST">
+            <label for="username">Имя пользователя</label>
+            <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    required
+            >
+
+            <label for="password">Пароль</label>
+            <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+            >
+
+            <button type="submit">Войти</button>
+        </form>
+
+        <p>
+            Нет аккаунта?
+            <a href="/register">Зарегистрироваться</a>
+        </p>
+    </section>
+</main>
+
+<footer>
+    <p>GameVault © 2026</p>
+</footer>
+
+</body>
+</html>

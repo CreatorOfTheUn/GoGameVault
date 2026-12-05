@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Game.Title}} | GameVault</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>GameVault</h1>
+    <nav>
+        <a href="/">Главная</a>
+    </nav>
+</header>
+
+<main>
+    <section class="game-details">
+
+        <h2>{{.Game.Title}}</h2>
+
+        <p>Жанр: {{.Game.Genre}}</p>
+        <p>Разработчик: {{.Game.Developer}}</p>
+        <p>{{.Game.Description}}</p>
+
+        <h3>{{.Game.Price}} $</h3>
+
+        {{if .IsAdmin}}
+        <p>Вы вошли как администратор.</p>
+
+        {{else if .IsOwned}}
+        <p>Эта игра уже находится в вашей библиотеке!</p>
+
+        {{else if .IsLoggedIn}}
+        <form action="/buy" method="POST">
+            <input type="hidden" name="game_id" value="{{.Game.ID}}">
+            <button type="submit">Купить игру</button>
+        </form>
+
+        {{else}}
+        <p>Чтобы приобрести игру, войдите в аккаунт.</p>
+        <a href="/login">Войти</a>
+        {{end}}
+
+    </section>
+</main>
+
+<footer>
+    <p>GameVault © 2026</p>
+</footer>
+
+</body>
+</html>

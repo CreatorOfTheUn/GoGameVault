@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя библиотека | GameVault</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>GameVault</h1>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/logout">Выйти</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Моя игровая библиотека</h2>
+
+    <div class="game-list">
+        {{range .}}
+        <div class="game-card">
+            <h3>
+                <a href="/game?id={{.ID}}">{{.Title}}</a>
+            </h3>
+
+            <p>{{.Genre}}</p>
+            <p>{{.Description}}</p>
+            <strong>{{.Price}} $</strong>
+        </div>
+        {{else}}
+        <p>Ваша библиотека пока пуста.</p>
+        <a href="/">Перейти в каталог</a>
+        {{end}}
+    </div>
+</main>
+
+<footer>
+    <p>GameVault © 2026</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация | GameVault</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>GameVault</h1>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/login">Войти</a>
+    </nav>
+</header>
+
+<main>
+    <section class="game-details">
+        <h2>Создание аккаунта</h2>
+
+        <form action="/register" method="POST">
+            <label>Имя пользователя</label>
+            <input type="text" name="username" required>
+
+            <label>Электронная почта</label>
+            <input type="email" name="email" required>
+
+            <label>Пароль</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>
